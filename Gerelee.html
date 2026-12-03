@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Санхүүчдийн баярын урилга</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ font-family:'Segoe UI',sans-serif;
+ min-height:100vh;
+ padding:20px;
+ background:linear-gradient(135deg,#0f172a,#1e293b);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.card{
+ width:100%;
+ max-width:700px;
+ background:white;
+ border-radius:25px;
+ padding:40px;
+ text-align:center;
+ box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+h2{
+ color:#d4a017;
+ line-height:1.7;
+ margin-bottom:25px;
+ font-size:32px;
+}
+
+.info{
+ background:#f7f7f7;
+ border-radius:20px;
+ padding:25px;
+ margin:25px 0;
+ line-height:2;
+ font-size:20px;
+}
+
+.message{
+ font-size:22px;
+ line-height:1.8;
+ margin-top:20px;
+}
+
+.question{
+ margin-top:30px;
+ font-size:34px;
+ font-weight:bold;
+}
+
+.buttons{
+ margin-top:30px;
+ display:flex;
+ justify-content:center;
+ gap:15px;
+}
+
+button{
+ border:none;
+ border-radius:12px;
+ padding:15px 30px;
+ font-size:20px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+#yes{
+ background:#28a745;
+ color:white;
+}
+
+#yes:hover{
+ background:#218838;
+}
+
+#no{
+ background:#dc3545;
+ color:white;
+}
+
+@media(max-width:600px){
+ h2{
+  font-size:24px;
+ }
+
+ .question{
+  font-size:26px;
+ }
+
+ .buttons{
+  flex-direction:column;
+  align-items:center;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>
+🌟 Эрхэм хүндэт <span id="personName">Гэрэлсүрэн</span> таныг Санхүүчдийн баярын арга хэмжээнд хүрэлцэн ирэхийг урьж байна.
+</h2>
+
+<div class="info">
+📅 <b>Огноо:</b> 2026.12.04 (Баасан гараг)<br>
+⏰ <b>Цаг:</b> 18:00<br>
+📍 <b>Байршил:</b> Asiana Restaurant, Encanto Mall, 2-р давхар
+</div>
+
+<div class="message">
+Амттай зоог, халуун дулаан яриа, хөгжилтэй мөчүүдээр дүүрэн үдшийг хамтдаа өнгөрүүлцгээе. ✨
+</div>
+
+<div class="question">
+Та хүрэлцэн ирэх үү? 😊
+</div>
+
+<div class="buttons">
+<button id="yes">🎉 Тийм, очно</button>
+<button id="no">😅 Үгүй</button>
+</div>
+
+</div>
+
+<script>
+
+const name = "Гэрэлсүрэн";
+
+document.getElementById("yes").addEventListener("click", function() {
+
+document.body.innerHTML = `
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+font-family:Segoe UI,sans-serif;
+padding:20px;
+">
+
+<div style="
+background:white;
+padding:50px;
+border-radius:25px;
+text-align:center;
+max-width:700px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+">
+
+<h1 style="
+color:#28a745;
+font-size:48px;
+margin-bottom:20px;
+">
+🎉 Баярлалаа!
+</h1>
+
+<h2 style="margin-bottom:20px;">
+${name} таны ирц амжилттай бүртгэгдлээ.
+</h2>
+
+<p style="font-size:20px;line-height:1.8;">
+📅 2026.12.04 (Баасан гараг)<br>
+⏰ 18:00<br>
+📍 Asiana Restaurant, Encanto Mall, 2-р давхар
+</p>
+
+<p style="
+margin-top:30px;
+font-size:22px;
+color:#d4a017;
+">
+✨ Тантай хамт баярлахыг тэсэн ядан хүлээж байна.
+</p>
+
+</div>
+</div>
+`;
+});
+
+const noBtn = document.getElementById("no");
+
+function moveButton() {
+ const maxX = window.innerWidth - 180;
+ const maxY = window.innerHeight - 100;
+
+ noBtn.style.position = "fixed";
+ noBtn.style.left = Math.random() * maxX + "px";
+ noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+</script>
+
+</body>
+</html>
